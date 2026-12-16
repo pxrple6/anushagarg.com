@@ -8,6 +8,23 @@
   --purple-soft: #b8a9cf;
   --purple-dim: rgba(155, 134, 189, 0.10);
 }
+:root[data-theme="light"] {
+  --bg: #f7f4ef;
+  --card: #efeae3;
+  --fg: #1c1a1f;
+  --muted: #5f5a66;
+  --line: #ddd6cc;
+  --purple: #6b4f96;
+  --purple-soft: #7d62a8;
+  --purple-dim: rgba(107, 79, 150, 0.08);
+}
+:root[data-theme="light"] nav { background: rgba(247, 244, 239, 0.85); }
+:root[data-theme="light"] .book img { box-shadow: 0 8px 24px rgba(0, 0, 0, .15); }
+body { transition: background .2s, color .2s; }
+.theme-toggle { background: none; border: 1px solid var(--line); color: var(--fg); font: inherit; font-size: .85rem; padding: 3px 12px; border-radius: 999px; cursor: pointer; margin-left: 18px; }
+.theme-toggle:hover { border-color: var(--purple); color: var(--purple); }
+nav .right { display: flex; align-items: center; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: "Times New Roman", Times, serif; font-size: 18px; background: var(--bg); color: var(--fg); line-height: 1.65; }

@@ -1,18 +1,42 @@
+import { useEffect, useState } from 'react'
 import { links, stack, projects, achievements, certifications } from './data.js'
 
 const count = achievements.reduce((n, g) => n + g.items.length, 0)
+
+function initialTheme() {
+  const saved = localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(initialTheme)
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [theme])
+  const next = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button className="theme-toggle" onClick={() => setTheme(next)} aria-label={`Switch to ${next} mode`}>
+      {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+    </button>
+  )
+}
 
 function Nav() {
   return (
     <nav>
       <div className="wrap">
         <a className="logo" href="#top">Anusha Garg</a>
-        <ul>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#achievements">Achievements</a></li>
-          <li><a href="#book">Book</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div className="right">
+          <ul>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#book">Book</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <ThemeToggle />
+        </div>
       </div>
     </nav>
   )
